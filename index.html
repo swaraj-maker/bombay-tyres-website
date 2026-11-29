@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bombay Tyres — Alloy wheels & tyres, fitted free · Mumbai</title>
+  <meta name="description" content="Alloy wheels from 12″ to 20″ and tyres from top brands. Free fitting, alignment and balancing at our 4 Mumbai stores: Santacruz, Kandivali, Borivali, Dahisar. Delivering pan-India." />
+  <meta name="theme-color" content="#09090a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body data-page="home">
+  <!-- @header -->
+  <canvas class="webgl" id="webgl" aria-hidden="true"></canvas>
+
+  <main id="main">
+    <!-- 1 · scroll story over the 3D wheel -->
+    <section class="story" id="story" aria-label="The Bombay Tyres story">
+      <div class="story__stage">
+        <div class="story__shade"></div>
+        <div class="story__size" aria-hidden="true"><span data-size-num>17</span><small>″</small></div>
+
+        <article class="chapter" data-ch="0">
+          <p class="mono eyebrow" data-fade><i class="dot"></i> 4 stores in Mumbai · Delivering pan-India</p>
+          <h1 class="display" data-words>Wheels that turn heads.</h1>
+          <p class="lede" data-fade>Alloy wheels from 12″ to 20″ and tyres from the brands you trust. Fitted free at our stores.</p>
+          <div class="chapter__ctas" data-fade>
+            <a class="btn btn--red magnetic" href="/wheels.html">Explore wheels <span>→</span></a>
+            <a class="btn btn--ghost magnetic" href="/stores.html">Find a store</a>
+          </div>
+        </article>
+        <article class="chapter" data-ch="1">
+          <p class="mono eyebrow" data-fade><span class="accent">01</span> — Built to spin</p>
+          <h2 class="display" data-words>Light. Strong. Fast.</h2>
+          <p class="lede" data-fade>Precision-cast alloys that balance looks with handling: lightweight, yet built for Indian roads.</p>
+        </article>
+        <article class="chapter" data-ch="2">
+          <p class="mono eyebrow" data-fade><span class="accent">02</span> — Fitted right</p>
+          <h2 class="display" data-words>Every part. Our crew.</h2>
+          <p class="lede" data-fade>Fitting, wheel alignment and balancing come free at every Bombay Tyres store.</p>
+        </article>
+        <article class="chapter" data-ch="3">
+          <p class="mono eyebrow" data-fade><span class="accent">03</span> — Every size</p>
+          <h2 class="display" data-words>12″ to 20″.</h2>
+          <p class="lede" data-fade>From compact city cars to the new Thar, there’s a set that fits.</p>
+        </article>
+        <article class="chapter" data-ch="4">
+          <p class="mono eyebrow" data-fade><span class="accent">04</span> — Your finish</p>
+          <h2 class="display" data-words>Pick your shine.</h2>
+          <ul class="finish-chips" data-fade>
+            <li>Diamond cut</li><li>Gloss black</li><li>Hyper silver</li><li>Gunmetal</li><li>Copper</li>
+          </ul>
+        </article>
+        <article class="chapter chapter--end" data-ch="5">
+          <p class="mono eyebrow" data-fade>Ready?</p>
+          <h2 class="display" data-words>Find your fit.</h2>
+          <div class="chapter__ctas" data-fade>
+            <a class="btn btn--red magnetic" href="#sizes">Shop by size <span>↓</span></a>
+            <a class="btn btn--ghost magnetic" href="/contact.html">Get a quote</a>
+          </div>
+        </article>
+
+        <div class="hud" aria-hidden="true">
+          <div class="hud__tach">
+            <svg viewBox="0 0 120 70"><path class="hud__arc" d="M10 64 A50 50 0 0 1 110 64" /><path class="hud__arc hud__arc--fill" data-tach d="M10 64 A50 50 0 0 1 110 64" /></svg>
+            <p class="mono"><b data-rpm>0</b> rpm</p>
+          </div>
+          <p class="mono hud__meta"><span>Size <b data-hud-size>17″</b></span><span>Finish <b data-hud-finish>Diamond cut</b></span></p>
+          <p class="mono hud__ch"><b data-chapter>01</b> / 06</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · size dial -->
+    <section class="dial" id="sizes" aria-labelledby="dial-h">
+      <div class="dial__pin">
+        <div class="dial__head">
+          <p class="mono label">Shop by size</p>
+          <h2 class="h2" id="dial-h">Turn the dial.</h2>
+        </div>
+        <div class="dial__ring" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" /><circle class="dial__ticks" cx="200" cy="200" r="172" /><circle class="dial__progress" data-dial-progress cx="200" cy="200" r="190" /></svg></div>
+        <div class="dial__track" data-dial-track></div>
+        <div class="dial__info" data-dial-info></div>
+      </div>
+    </section>
+
+    <!-- 3 · the wheel wall -->
+    <section class="wall" aria-labelledby="wall-h">
+      <p class="wall__bg" aria-hidden="true">The wheel wall</p>
+      <div class="wall__head">
+        <p class="mono label" data-fade>From our photo studio</p>
+        <h2 class="h2" id="wall-h" data-words>Real wheels. Real finishes.</h2>
+        <p class="lede" data-fade>A few favourites from the collection. They spin when you scroll; hover to take a closer look.</p>
+      </div>
+      <div class="wall__rail" data-wheel-wall></div>
+      <a class="link-arrow wall__all" href="https://bombaytyres.com/collections/all" target="_blank" rel="noopener" data-fade>See every design on the store <span>↗</span></a>
+    </section>
+
+    <!-- 4 · pit stop -->
+    <section class="pit" aria-labelledby="pit-h">
+      <div class="kerb" aria-hidden="true"></div>
+      <div class="pit__inner">
+        <div class="pit__head">
+          <p class="mono label">At every store</p>
+          <h2 class="pit__title" id="pit-h" data-words>Pit stop. On us.</h2>
+          <p class="pit__price"><span>₹</span><b data-zero>0</b><small>for fitting, alignment<br />and balancing</small></p>
+        </div>
+        <div class="pit__steps" data-pitstop></div>
+      </div>
+      <div class="kerb kerb--bottom" aria-hidden="true"></div>
+    </section>
+
+    <!-- 5 · odometer -->
+    <section class="odo" aria-labelledby="odo-h">
+      <h2 class="visually-hidden" id="odo-h">Bombay Tyres in numbers</h2>
+      <div class="odo__grid">
+        <div class="odo__item"><div class="odo__digits" data-odo="4"></div><p class="mono">Company-owned stores</p></div>
+        <div class="odo__item"><div class="odo__digits" data-odo="40" data-plus></div><p class="mono">Years of experience</p></div>
+        <div class="odo__item odo__item--wide"><div class="odo__digits" data-odo="100000" data-plus data-inr></div><p class="mono">Happy customers</p></div>
+      </div>
+    </section>
+
+    <!-- 6 · tyres + tread marquee -->
+    <section class="tyres" aria-labelledby="tyres-h">
+      <div class="tread" aria-hidden="true"><div class="tread__track" data-brands></div></div>
+      <div class="tyres__body">
+        <p class="mono label" data-fade>Tyres</p>
+        <h2 class="h2" id="tyres-h" data-words>Tell us your car. We’ll find the tyre.</h2>
+        <p class="lede" data-fade>Michelin, Bridgestone, Yokohama, Goodyear, JK Tyre and more, in the sizes Indian roads need. Message us your car and we’ll come back with options and prices.</p>
+        <a class="btn btn--red magnetic" data-fade href="https://wa.me/919920924485?text=Hi%20Bombay%20Tyres%2C%20I%27m%20looking%20for%20tyres%20for%20my%20car%3A%20" target="_blank" rel="noopener">Ask on WhatsApp <span>↗</span></a>
+      </div>
+    </section>
+
+    <!-- 7 · stores on the Western line -->
+    <section class="route" aria-labelledby="route-h">
+      <div class="route__head">
+        <p class="mono label" data-fade>Our stores</p>
+        <h2 class="h2" id="route-h" data-words>Four stops on the Western line.</h2>
+        <p class="lede" data-fade>From Santacruz to Dahisar, there’s a Bombay Tyres crew near you.</p>
+      </div>
+      <div class="route__line" data-route></div>
+    </section>
+
+    <!-- 8 · quote builder -->
+    <section class="quote" id="quote" aria-labelledby="quote-h">
+      <div class="quote__head">
+        <p class="mono label" data-fade>Get a quote</p>
+        <h2 class="h2" id="quote-h" data-words>Three taps. One WhatsApp.</h2>
+        <p class="lede" data-fade>Pick what you need and we’ll write the message for you.</p>
+      </div>
+      <form class="qb" data-quote></form>
+    </section>
+  </main>
+
+  <!-- @footer -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

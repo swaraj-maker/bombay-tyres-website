@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alloy wheels 12″–20″ · Configure your wheel | Bombay Tyres</title>
+  <meta name="description" content="Configure a wheel in 3D, shop alloy wheels by size from 12″ to 20″, or find designs for your car. Free fitting at our Mumbai stores." />
+  <meta name="theme-color" content="#09090a" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body data-page="wheels">
+  <!-- @header -->
+  <main id="main">
+
+    <section class="config" aria-labelledby="config-h">
+      <div class="config__stage">
+        <canvas class="config__canvas" id="config" aria-label="3D wheel preview. Drag to rotate."></canvas>
+        <p class="mono config__hint" aria-hidden="true">↔ Drag to rotate</p>
+        <div class="config__readout" aria-live="polite">
+          <span class="config__size"><b data-cfg-size>17</b>″</span>
+          <span class="mono" data-cfg-name>Split 5 · Diamond cut</span>
+        </div>
+      </div>
+      <div class="config__panel">
+        <p class="mono label" data-fade>Wheel studio</p>
+        <h1 class="h1" id="config-h" data-words>Build the look.</h1>
+        <p class="lede" data-fade>Try finishes, spoke styles and sizes on our studio wheel, then find the real thing below.</p>
+        <fieldset class="cfg" data-fade>
+          <legend class="mono">Finish</legend>
+          <div class="cfg__swatches" data-cfg-finishes></div>
+        </fieldset>
+        <fieldset class="cfg" data-fade>
+          <legend class="mono">Spokes</legend>
+          <div class="cfg__chips" data-cfg-styles></div>
+        </fieldset>
+        <fieldset class="cfg" data-fade>
+          <legend class="mono">Size <output data-cfg-size-out>17″</output></legend>
+          <input type="range" min="0" max="7" step="1" value="5" data-cfg-size-in aria-label="Wheel size" />
+          <div class="cfg__scale mono" aria-hidden="true"><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>20</span></div>
+        </fieldset>
+        <div class="cfg__actions" data-fade>
+          <button class="btn btn--ghost" type="button" data-cfg-explode>Exploded view</button>
+          <a class="btn btn--red magnetic" data-cfg-shop href="https://bombaytyres.com/collections/17-inch" target="_blank" rel="noopener">Shop 17″ wheels <span>↗</span></a>
+        </div>
+        <p class="config__note">The studio wheel is illustrative. Real designs, prices and stock are on the store.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sizes-h">
+      <div class="section__head">
+        <p class="mono label" data-fade>Shop by size</p>
+        <h2 class="h2" id="sizes-h" data-words>Eight sizes. Hundreds of designs.</h2>
+      </div>
+      <div class="sizes" data-sizes></div>
+      <p class="mono source" data-fade>“From” prices are the lowest listed for a set of 4 on bombaytyres.com in November 2026. Tap a size for live prices and stock.</p>
+    </section>
+
+    <section class="section car" aria-labelledby="car-h">
+      <div class="section__head">
+        <p class="mono label" data-fade>Shop by car</p>
+        <h2 class="h2" id="car-h" data-words>What do you drive?</h2>
+      </div>
+      <div class="car__picker" data-car></div>
+    </section>
+
+    <section class="wall wall--page" aria-labelledby="wall-h">
+      <p class="wall__bg" aria-hidden="true">The wheel wall</p>
+      <div class="wall__head">
+        <p class="mono label" data-fade>Customer favourites</p>
+        <h2 class="h2" id="wall-h" data-words>Real wheels. Real finishes.</h2>
+      </div>
+      <div class="wall__rail" data-wheel-wall></div>
+    </section>
+
+    <section class="quote" id="quote" aria-labelledby="quote-h">
+      <div class="quote__head">
+        <p class="mono label" data-fade>Get a quote</p>
+        <h2 class="h2" id="quote-h" data-words>Three taps. One WhatsApp.</h2>
+        <p class="lede" data-fade>Pick what you need and we’ll write the message for you.</p>
+      </div>
+      <form class="qb" data-quote></form>
+    </section>
+  </main>
+  <!-- @footer -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
