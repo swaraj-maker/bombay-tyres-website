@@ -208,7 +208,8 @@ lenis ? lenis.on('scroll', ({ scroll, velocity: v }) => onScroll(scroll, v)) : a
 /* =================================================================== split */
 const splits = new Map();
 const words = (el) => { if (!splits.has(el)) splits.set(el, SplitText.create(el, { type: 'words', mask: 'words', wordsClass: 'w' })); return splits.get(el).words; };
-const chars = (el) => { if (!splits.has(el)) splits.set(el, SplitText.create(el, { type: 'chars', mask: 'chars', charsClass: 'c' })); return splits.get(el).chars; };
+// split into words first so a word never breaks across lines
+const chars = (el) => { if (!splits.has(el)) splits.set(el, SplitText.create(el, { type: 'words,chars', mask: 'chars', charsClass: 'c', wordsClass: 'cw' })); return splits.get(el).chars; };
 
 function reveals() {
   const inStory = (el) => el.closest('.story');
@@ -397,7 +398,7 @@ function route() {
     gsap.fromTo(fillEl, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: root, start: 'top 60%', end: 'bottom 60%', scrub: true } });
     stops.forEach((s) => {
       ScrollTrigger.create({ trigger: s, start: 'top 62%', end: 'bottom 40%', onToggle: (self) => self.isActive && s.classList.add('is-reached') });
-      gsap.from($('.stop__photo', s), { clipPath: 'inset(0 0 100% 0)', duration: 1.2, ease: 'expo.inOut', scrollTrigger: { trigger: s, start: 'top 75%' } });
+      gsap.from($('.stop__photo', s), { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.out', scrollTrigger: { trigger: $('.stop__photo', s), start: 'top 95%' } });
       gsap.fromTo($('.stop__photo img', s), { yPercent: -8, scale: 1.15 }, { yPercent: 8, scale: 1.15, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } });
       gsap.from($$('.stop__body > *', s), { y: 30, autoAlpha: 0, stagger: 0.07, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: s, start: 'top 70%' } });
     });

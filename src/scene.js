@@ -427,12 +427,12 @@ export function createScene(canvas, { mode = 'story' } = {}) {
     const el = THREE.MathUtils.degToRad(st.el - pointer.sy * 2);
     const cy = TYRE_R * s;
     target.set(st.x, cy, 0);
-    const dist = st.d * (portrait ? 1.35 : 1);
+    const dist = st.d * (portrait ? (mode === 'story' ? 1.6 : 1.05) : 1);
     camera.position.set(target.x + Math.sin(az) * Math.cos(el) * dist, cy + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
     // shift look target sideways (screen-left) so the wheel appears on the right
     tmp.set(Math.cos(az), 0, -Math.sin(az)).multiplyScalar(-(portrait ? 0 : st.off));
     const look = target.clone().add(tmp);
-    if (portrait && mode === 'story') look.y -= 0.9;
+    if (portrait && mode === 'story') look.y -= 1.55 * s;
     camera.lookAt(look);
 
     renderer.render(scene, camera);
