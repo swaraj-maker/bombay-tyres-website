@@ -1,3 +1,7 @@
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/archivo/wdth-italic.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/600.css';
 import './style.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -482,6 +486,8 @@ function pointerFx() {
 
 /* ========================================================== transitions */
 const curtain = $('.curtain');
+// drive the curtain only with xPercent; clear the pixel offset GSAP reads from the CSS transform
+gsap.set(curtain, { x: 0, xPercent: -100 });
 function transitions() {
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a');
@@ -501,8 +507,32 @@ function transitions() {
   addEventListener('pageshow', (e) => e.persisted && gsap.set(curtain, { xPercent: 100 }));
 }
 
+
+/* ================================================================ fit text */
+// Big italic headings: shrink (never grow) until the longest line sits inside the element's
+// content box, leaving room for the italic overhang. Runs on load, after fonts, and on resize.
+const FIT = '.giant, .footer__giant, .stop__name, .cta-band__title, .pit__title, .display, .h1, .h2, .dial__price, .car__name, .config__size, .size-tile__n, .wheel-card__size, .menu__links a, .odo__digits';
+function fitText() {
+  $$(FIT).forEach((el) => {
+    el.style.fontSize = '';
+    for (let i = 0; i < 4; i++) {
+      const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize);
+      const box = el.getBoundingClientRect();
+      const right = Math.min(box.right - parseFloat(cs.paddingRight), document.documentElement.clientWidth - 12);
+      const rg = document.createRange(); rg.selectNodeContents(el);
+      let R = 0; for (const rc of rg.getClientRects()) R = Math.max(R, rc.right);
+      const over = R + fs * 0.1 - right;
+      if (over <= 0) break;
+      const width = R - box.left;
+      el.style.fontSize = `${Math.max(14, fs * (width - over) / width)}px`;
+    }
+  });
+}
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => { fitText(); ScrollTrigger.refresh(); }, 150); });
+
 /* =================================================================== boot */
 async function boot() {
+  fitText();
   menu(); pointerFx(); transitions(); quoteBuilder(); carPicker();
   const intro = await story();
   await configurator();
@@ -520,10 +550,12 @@ async function boot() {
       .to('.preloader__tyre', { rotate: 1080, duration: 2, ease: 'power2.in' }, 0.2)
       .to(o, { v: 100, duration: 1.8, ease: 'power2.in', onUpdate: () => ($('[data-count]').textContent = pad(Math.round(o.v), 3)) }, 0.3);
   } else {
-    tl.set(pre, { autoAlpha: 0 });
+    tl.set(pre, { autoAlpha: 0 }).to({}, { duration: 0.05 });
     gsap.set(curtain, { xPercent: 0 });
   }
-  await Promise.all([tl.then(), document.fonts?.ready]);
+  const fontsReady = Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 2500))]);
+  await Promise.all([new Promise((r) => { tl.eventCallback('onComplete', r); if (tl.progress() === 1) r(); }), fontsReady]);
+  fitText();
   reveals();
 
   const out = gsap.timeline({ onComplete: () => { pre.remove(); lenis?.start(); ScrollTrigger.refresh(); if (location.hash) setTimeout(() => scrollTo(location.hash), 100); } });

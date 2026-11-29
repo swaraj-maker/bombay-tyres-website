@@ -12,7 +12,7 @@
   --red: #e0262f;
   --red-deep: #9d1d22;
   --pad: clamp(18px, 3.4vw, 52px);
-  --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --kerb: repeating-linear-gradient(90deg, var(--red) 0 46px, #f4f2ee 46px 92px);
@@ -468,7 +468,9 @@ main { position: relative; z-index: 1; }
   .odo__col { padding: 0 0.03em; }
   .odo { padding: 12vh var(--pad); }
   .stop__pin { top: 0; }
-  .stop__name { font-size: 10.5vw; }
+  /* "SANTACRUZ" is the longest name (~8.4em incl. italic overhang); fit it inside the column */
+  .stop__name { font-size: calc((100vw - 2 * var(--pad) - 54px) / 9); }
+  .stop__name span { display: inline-block; font-size: 0.45em; vertical-align: 0.6em; }
   .route__line { padding-left: 54px; }
   .route__track { left: 16px; }
   .stop__pin { left: -54px; width: 40px; height: 40px; border-width: 4px; }
@@ -482,7 +484,12 @@ main { position: relative; z-index: 1; }
   .dial__info { bottom: 24px; gap: 10px; }
   .tyres__body, .route, .quote, .section { padding-top: 11vh; padding-bottom: 11vh; }
   .wall { padding: 11vh 0 9vh; }
-  .footer__giant { font-size: 21vw; }
+  /* sized from the space inside the side margins: "BOMBAY" is ~6.2em wide in expanded italic */
+  .footer__giant { font-size: calc((100vw - 2 * var(--pad)) / 6.6); margin: 8vh 0 3vh; }
+  .footer__inner { padding-bottom: 96px; }
+  .footer__legal { padding-right: 64px; line-height: 1.9; }
+  .route__line { gap: 8vh; }
+  .stop__addr { margin: 14px 0 18px; }
   .footer__cols { grid-template-columns: 1fr; }
   .tread__track span { font-size: 42px; }
   .tread { height: 100px; }
