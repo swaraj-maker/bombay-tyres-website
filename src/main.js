@@ -234,11 +234,28 @@ function reveals() {
 }
 
 /* ============================================================== home story */
+
+/* ---------------------------------------------------- 3D, with a safe fallback */
+// Some devices can't create a WebGL context (old phones, locked-down laptops, some in-app
+// browsers). Then we skip 3D entirely: the copy and every animation still work over a static
+// background, and nothing waits on the scene.
+const NO_SCENE = { state: null, setProgress() {}, setActive() {}, setFinish() {}, setStyle() {}, setSize() {}, setExplode() {}, destroy() {} };
+async function safeScene(canvas, opts) {
+  try {
+    const mod = await import('./scene.js');
+    return { scene: mod.createScene(canvas, opts), mod };
+  } catch (err) {
+    console.warn('3D disabled:', err?.message || err);
+    document.documentElement.classList.add('no-webgl');
+    canvas?.setAttribute('hidden', '');
+    return { scene: NO_SCENE, mod: null };
+  }
+}
+
 async function story() {
   const stage = $('#story'); if (!stage) return;
   const canvas = $('#webgl');
-  const { createScene } = await import('./scene.js');
-  const scene = createScene(canvas, { mode: 'story' });
+  const { scene, mod } = await safeScene(canvas, { mode: 'story' });
 
   const W = [[-1, 0.07], [0.11, 0.22], [0.25, 0.4], [0.44, 0.63], [0.67, 0.86], [0.9, 2]];
   const chapters = $$('.chapter', stage);
@@ -412,8 +429,9 @@ function route() {
 /* ========================================================== configurator */
 async function configurator() {
   const canvas = $('#config'); if (!canvas) return;
-  const { createScene, FINISHES, STYLES } = await import('./scene.js');
-  const scene = createScene(canvas, { mode: 'config' });
+  const { scene, mod } = await safeScene(canvas, { mode: 'config' });
+  if (!mod) return;
+  const { FINISHES, STYLES } = mod;
   const st = { fin: 0, style: 0, size: 17, ex: false };
   const name = $('[data-cfg-name]'), sizeOut = $('[data-cfg-size-out]'), sizeBig = $('[data-cfg-size]'), shop = $('[data-cfg-shop]');
   const sw = $('[data-cfg-finishes]'), styles = $('[data-cfg-styles]');
@@ -532,6 +550,14 @@ let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeo
 
 /* =================================================================== boot */
 async function boot() {
+  // never leave a visitor on the loading screen, whatever fails below
+  setTimeout(() => {
+    if (document.documentElement.classList.contains('is-ready')) return;
+    document.querySelector('.preloader')?.remove();
+    gsap.set(curtain, { xPercent: 100 });
+    lenis?.start();
+    document.documentElement.classList.add('is-ready');
+  }, 7000);
   fitText();
   menu(); pointerFx(); transitions(); quoteBuilder(); carPicker();
   const intro = await story();
@@ -558,7 +584,7 @@ async function boot() {
   fitText();
   reveals();
 
-  const out = gsap.timeline({ onComplete: () => { pre.remove(); lenis?.start(); ScrollTrigger.refresh(); if (location.hash) setTimeout(() => scrollTo(location.hash), 100); } });
+  const out = gsap.timeline({ onComplete: () => { document.documentElement.classList.add('is-ready'); pre.remove(); lenis?.start(); ScrollTrigger.refresh(); if (location.hash) setTimeout(() => scrollTo(location.hash), 100); } });
   if (!seen && !reduce) {
     out.to('.preloader__inner', { x: 300, autoAlpha: 0, duration: 0.45, ease: 'power3.in' })
       .to(pre, { xPercent: 100, duration: 0.9, ease: 'expo.inOut' }, '-=0.1');

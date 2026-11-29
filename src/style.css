@@ -497,3 +497,7 @@ main { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* no 3D available: static background behind the story, nothing hidden */
+.no-webgl .story__stage, .no-webgl .page-hero, .no-webgl .config__stage, .no-webgl .finishes__stage { background: radial-gradient(ellipse at 70% 45%, #2a1416, #09090a 60%); }
+.no-webgl .webgl[hidden], .no-webgl canvas[hidden] { display: none; }
